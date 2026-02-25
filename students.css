@@ -1,0 +1,15 @@
+students {
+  display: table;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+student {
+  display: table-row;
+}
+
+SID, SName, Age, Address, DOB {
+  display: table-cell;
+  border: 1px solid #fb0000;
+  padding: 8px;
+}

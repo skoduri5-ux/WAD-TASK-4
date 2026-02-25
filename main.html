@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WAD Lab Assignment 4</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #b3a1b4;
+      padding: 20px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      background: #3498db;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background: #2c80b4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #3498db;
+      color: white;
+    }
+    h2 {
+        margin-left: 530px;
+        font-size: 2em;
+        font-family: 'Courier New';
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>WAD Lab Assignment 4</h2>
+
+<button onclick="loadStudents()">Students</button>
+<button onclick="loadBooks()">Books</button>
+<button onclick="loadDepartments()">Departments</button>
+<button onclick="loadEmployees()">Employees</button>
+
+<div id="output"></div>
+
+<script>
+function loadXML(file, callback) {
+  const xhr = new XMLHttpRequest();
+  xhr.open("GET", file, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      callback(xhr.responseXML);
+    }
+  };
+  xhr.send();
+}
+
+function loadStudents() {
+  loadXML("students.xml", function(xml) {
+    let rows = "";
+    let students = xml.getElementsByTagName("student");
+
+    for (let s of students) {
+      rows += `
+        <tr>
+          <td>${s.getElementsByTagName("SID")[0].textContent}</td>
+          <td>${s.getElementsByTagName("SName")[0].textContent}</td>
+          <td>${s.getElementsByTagName("Age")[0].textContent}</td>
+          <td>${s.getElementsByTagName("Address")[0].textContent}</td>
+          <td>${s.getElementsByTagName("DOB")[0].textContent}</td>
+        </tr>`;
+    }
+
+    document.getElementById("output").innerHTML = `
+      <table>
+        <tr><th>SID</th><th>Name</th><th>Age</th><th>Address</th><th>DOB</th></tr>
+        ${rows}
+      </table>`;
+  });
+}
+
+
+function loadBooks() {
+  loadXML("books.xml", function(xml) {
+    let b = xml.getElementsByTagName("book")[0];
+
+    document.getElementById("output").innerHTML = `
+      <table>
+        <tr>
+          <th>Title</th><th>Author</th><th>ISBN</th>
+          <th>Publisher</th><th>Edition</th><th>Price</th>
+        </tr>
+        <tr>
+          <td>${b.getElementsByTagName("Title")[0].textContent}</td>
+          <td>${b.getElementsByTagName("Author")[0].textContent}</td>
+          <td>${b.getElementsByTagName("ISBN")[0].textContent}</td>
+          <td>${b.getElementsByTagName("Publisher")[0].textContent}</td>
+          <td>${b.getElementsByTagName("Edition")[0].textContent}</td>
+          <td>${b.getElementsByTagName("Price")[0].textContent}</td>
+        </tr>
+      </table>`;
+  });
+}
+
+function loadDepartments() {
+  loadXML("departments.xml", function(xml) {
+    let output = "<h3>Departments</h3>";
+    let students = xml.getElementsByTagName("*");
+
+    for (let i = 0; i < students.length; i++) {
+      output += `<p>${students[i].tagName} : ${students[i].textContent}</p>`;
+    }
+
+    document.getElementById("output").innerHTML = output;
+  });
+}
+
+function loadEmployees() {
+  loadXML("employees.xml", function(xml) {
+    let emp = xml.getElementsByTagName("emp:employee")[0];
+
+    document.getElementById("output").innerHTML = `
+      <table>
+        <tr>
+          <th>ID</th><th>Name</th><th>Dept</th><th>Salary</th><th>Email</th>
+        </tr>
+        <tr>
+          <td>${emp.getElementsByTagName("emp:EmpID")[0].textContent}</td>
+          <td>${emp.getElementsByTagName("emp:EmpName")[0].textContent}</td>
+          <td>${emp.getElementsByTagName("emp:Department")[0].textContent}</td>
+          <td>${emp.getElementsByTagName("emp:Salary")[0].textContent}</td>
+          <td>${emp.getElementsByTagName("emp:Email")[0].textContent}</td>
+        </tr>
+      </table>`;
+  });
+}
+</script>
+
+</body>
+</html>

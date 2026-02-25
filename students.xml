@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE students SYSTEM "students.dtd">
+<?xml-stylesheet type="text/css" href="students.css"?>
+<students>
+  <student>
+    <SID>101</SID>
+    <SName>Amit Kumar</SName>
+    <Age>20</Age>
+    <Address>Hyderabad</Address>
+    <DOB>2004-05-10</DOB>
+  </student>
+
+  <student>
+    <SID>102</SID>
+    <SName>Priya Sharma</SName>
+    <Age>21</Age>
+    <Address>Bangalore</Address>
+    <DOB>2003-08-22</DOB>
+  </student>
+
+  <student>
+    <SID>103</SID>
+    <SName>Rahul Verma</SName>
+    <Age>22</Age>
+    <Address>Delhi</Address>
+    <DOB>2002-11-15</DOB>
+  </student>
+
+  <student>
+    <SID>104</SID>
+    <SName>Sneha Reddy</SName>
+    <Age>20</Age>
+    <Address>Chennai</Address>
+    <DOB>2004-02-05</DOB>
+  </student>
+
+  <student>
+    <SID>105</SID>
+    <SName>Kiran Patel</SName>
+    <Age>21</Age>
+    <Address>Ahmedabad</Address>
+    <DOB>2003-06-18</DOB>
+  </student>
+</students>

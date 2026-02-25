@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<university
+    xmlns:cse="http://example.com/cse"
+    xmlns:ece="http://example.com/ece">
+
+    <cse:student>
+        <cse:roll>101</cse:roll>
+        <cse:name>Amit Kumar</cse:name>
+    </cse:student>
+
+    <ece:student>
+        <ece:roll>201</ece:roll>
+        <ece:name>Priya Sharma</ece:name>
+    </ece:student>
+
+</university>
